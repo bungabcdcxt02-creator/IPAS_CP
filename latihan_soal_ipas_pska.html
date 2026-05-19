@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latihan Soal IPAS – PSKA Kecamatan Cipayung 2024/2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0f4ff;
+    --card: #ffffff;
+    --primary: #2563eb;
+    --primary-light: #dbeafe;
+    --accent: #f59e0b;
+    --accent-light: #fef3c7;
+    --green: #16a34a;
+    --green-light: #dcfce7;
+    --red: #dc2626;
+    --red-light: #fee2e2;
+    --purple: #7c3aed;
+    --purple-light: #ede9fe;
+    --teal: #0891b2;
+    --teal-light: #cffafe;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --shadow: 0 4px 24px rgba(37,99,235,0.10);
+    --shadow-lg: 0 8px 40px rgba(37,99,235,0.15);
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #0ea5e9 100%);
+    padding: 36px 24px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.4);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+  }
+  .header h1 {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(26px, 5vw, 44px);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .header p {
+    color: rgba(255,255,255,0.85);
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+  .header-stats {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .header-stat {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 12px;
+    padding: 10px 20px;
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .header-stat span { font-size: 20px; }
+
+  /* MAIN CONTENT */
+  .container {
+    max-width: 860px;
+    margin: -40px auto 40px;
+    padding: 0 16px;
+    position: relative;
+    z-index: 10;
+  }
+
+  /* SCORE CARD (top) */
+  .score-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    padding: 24px 28px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .score-info h2 { font-size: 20px; font-weight: 800; color: var(--primary); }
+  .score-info p { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
+  .score-display {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .score-num {
+    font-family: 'Baloo 2', cursive;
+    font-size: 48px;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1;
+  }
+  .score-sub { font-size: 13px; color: var(--text-muted); }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), #0ea5e9);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 28px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Nunito', sans-serif;
+    box-shadow: 0 4px 14px rgba(37,99,235,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,99,235,0.4); }
+  .btn-reset {
+    background: var(--border);
+    color: var(--text-muted);
+    border: none;
+    border-radius: 12px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Nunito', sans-serif;
+  }
+  .btn-reset:hover { background: #cbd5e1; color: var(--text); }
+
+  /* SECTION LABEL */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 32px 0 16px;
+  }
+  .section-label .icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .section-label h3 {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .section-label p { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+
+  /* MATERI CARD */
+  .materi-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    border-left: 5px solid var(--primary);
+  }
+  .materi-card h4 {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .materi-card ul {
+    list-style: none;
+    padding: 0;
+  }
+  .materi-card ul li {
+    padding: 5px 0 5px 20px;
+    font-size: 14px;
+    position: relative;
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .materi-card ul li::before {
+    content: '•';
+    position: absolute;
+    left: 6px;
+    color: var(--primary);
+    font-weight: 900;
+  }
+  .materi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .materi-card.green { border-left-color: var(--green); }
+  .materi-card.green h4 { color: var(--green); }
+  .materi-card.purple { border-left-color: var(--purple); }
+  .materi-card.purple h4 { color: var(--purple); }
+  .materi-card.teal { border-left-color: var(--teal); }
+  .materi-card.teal h4 { color: var(--teal); }
+  .materi-card.accent { border-left-color: var(--accent); }
+  .materi-card.accent h4 { color: #b45309; }
+
+  /* ILLUSTRATION */
+  .illustration {
+    background: var(--primary-light);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 12px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .illustration svg { display: block; margin: 0 auto; }
+  .illustration p {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 8px;
+    font-style: italic;
+    font-weight: 600;
+  }
+
+  /* QUESTION CARD */
+  .q-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    border: 2px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .q-card.answered-correct { border-color: var(--green); background: #f0fff4; }
+  .q-card.answered-wrong { border-color: var(--red); background: #fff5f5; }
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .q-num {
+    background: var(--primary);
+    color: #fff;
+    width: 34px; height: 34px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .q-type-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+  }
+  .badge-pg { background: var(--primary-light); color: var(--primary); }
+  .badge-pgk { background: var(--purple-light); color: var(--purple); }
+  .badge-bs { background: var(--accent-light); color: #92400e; }
+  .badge-uraian { background: var(--green-light); color: var(--green); }
+  .q-text {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  /* OPTIONS */
+  .options { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    cursor: pointer;
+    transition: all 0.15s;
+    background: #fff;
+  }
+  .opt:hover { border-color: var(--primary); background: var(--primary-light); }
+  .opt.selected { border-color: var(--primary); background: var(--primary-light); }
+  .opt.correct-ans { border-color: var(--green) !important; background: var(--green-light) !important; }
+  .opt.wrong-ans { border-color: var(--red) !important; background: var(--red-light) !important; }
+  .opt-label {
+    width: 26px; height: 26px; border-radius: 8px;
+    background: var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 13px;
+    flex-shrink: 0;
+  }
+  .opt.selected .opt-label { background: var(--primary); color: #fff; }
+  .opt.correct-ans .opt-label { background: var(--green); color: #fff; }
+  .opt.wrong-ans .opt-label { background: var(--red); color: #fff; }
+  .opt-text { font-size: 14px; font-weight: 600; line-height: 1.5; padding-top: 2px; }
+
+  /* CHECKBOX options (PGK) */
+  .pgk-opt {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    cursor: pointer;
+    transition: all 0.15s;
+    background: #fff;
+  }
+  .pgk-opt:hover { border-color: var(--purple); background: var(--purple-light); }
+  .pgk-opt.checked { border-color: var(--purple); background: var(--purple-light); }
+  .pgk-opt.correct-ans { border-color: var(--green) !important; background: var(--green-light) !important; }
+  .pgk-opt.wrong-ans { border-color: var(--red) !important; background: var(--red-light) !important; }
+  .pgk-check {
+    width: 22px; height: 22px; border-radius: 6px;
+    border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: all 0.15s;
+  }
+  .pgk-opt.checked .pgk-check { background: var(--purple); border-color: var(--purple); color: #fff; }
+  .pgk-opt.correct-ans .pgk-check { background: var(--green); border-color: var(--green); color: #fff; }
+  .pgk-opt.wrong-ans .pgk-check { background: var(--red); border-color: var(--red); color: #fff; }
+
+  /* B/S options */
+  .bs-options { display: flex; gap: 10px; margin-top: 14px; }
+  .bs-btn {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 800;
+    text-align: center;
+    transition: all 0.15s;
+    background: #fff;
+    font-family: 'Nunito', sans-serif;
+  }
+  .bs-btn.benar:hover { border-color: var(--green); background: var(--green-light); color: var(--green); }
+  .bs-btn.salah:hover { border-color: var(--red); background: var(--red-light); color: var(--red); }
+  .bs-btn.selected-benar { border-color: var(--green); background: var(--green-light); color: var(--green); }
+  .bs-btn.selected-salah { border-color: var(--red); background: var(--red-light); color: var(--red); }
+  .bs-btn.correct-ans { border-color: var(--green) !important; background: var(--green-light) !important; color: var(--green) !important; }
+  .bs-btn.wrong-ans { border-color: var(--red) !important; background: var(--red-light) !important; color: var(--red) !important; }
+
+  /* URAIAN */
+  .uraian-textarea {
+    width: 100%;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    resize: vertical;
+    min-height: 90px;
+    margin-top: 12px;
+    transition: border-color 0.15s;
+    background: #fff;
+  }
+  .uraian-textarea:focus { outline: none; border-color: var(--green); }
+
+  /* FEEDBACK */
+  .feedback {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    display: none;
+    line-height: 1.6;
+  }
+  .feedback.correct { background: var(--green-light); color: var(--green); display: block; }
+  .feedback.wrong { background: var(--red-light); color: var(--red); display: block; }
+  .feedback.info { background: var(--green-light); color: #166534; display: block; }
+  .feedback strong { font-weight: 800; }
+
+  /* PROGRESS */
+  .progress-bar-wrap {
+    background: var(--border);
+    border-radius: 100px;
+    height: 8px;
+    margin: 12px 0 4px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), #0ea5e9);
+    border-radius: 100px;
+    transition: width 0.4s;
+  }
+  .progress-text {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* RESULT MODAL */
+  .result-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .result-overlay.show { display: flex; }
+  .result-modal {
+    background: #fff;
+    border-radius: 24px;
+    padding: 40px 36px;
+    max-width: 460px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    animation: popIn 0.3s ease;
+  }
+  @keyframes popIn {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .result-emoji { font-size: 64px; margin-bottom: 12px; }
+  .result-modal h2 { font-family: 'Baloo 2', cursive; font-size: 28px; font-weight: 800; color: var(--primary); margin-bottom: 8px; }
+  .result-modal p { font-size: 15px; color: var(--text-muted); font-weight: 600; margin-bottom: 24px; }
+  .result-score { font-family: 'Baloo 2', cursive; font-size: 64px; font-weight: 800; color: var(--primary); line-height: 1; margin-bottom: 8px; }
+  .result-detail { font-size: 14px; color: var(--text-muted); font-weight: 700; margin-bottom: 28px; }
+  .result-btns { display: flex; gap: 12px; justify-content: center; }
+
+  /* TOPIC TAGS */
+  .topic-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-muted);
+    background: var(--bg);
+    border-radius: 6px;
+    padding: 2px 8px;
+    margin-top: 4px;
+  }
+
+  .q-actions { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-check {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    transition: all 0.15s;
+  }
+  .btn-check:hover { background: #1d4ed8; }
+  .btn-check:disabled { background: var(--border); color: var(--text-muted); cursor: not-allowed; }
+  .btn-show-answer {
+    background: transparent;
+    color: var(--text-muted);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    transition: all 0.15s;
+  }
+  .btn-show-answer:hover { border-color: var(--primary); color: var(--primary); }
+
+  /* DIVIDER */
+  .divider {
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), #0ea5e9, transparent);
+    border-radius: 100px;
+    margin: 36px 0;
+    opacity: 0.3;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .score-card { flex-direction: column; }
+    .q-card { padding: 18px 16px; }
+    .materi-card { padding: 18px 16px; }
+    .header { padding: 28px 16px 70px; }
+  }
+
+  /* KELAS BADGE */
+  .kelas-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-left: 8px;
+  }
+  .k5 { background: #fef3c7; color: #92400e; }
+  .k6 { background: #ede9fe; color: #5b21b6; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-badge">PSKA Kecamatan Cipayung</div>
+  <h1>Latihan Soal IPAS 📚</h1>
+  <p>Tahun Pelajaran 2024/2025 · Kelas 5 &amp; 6 SD</p>
+  <div class="header-stats">
+    <div class="header-stat"><span>📝</span> 40 Soal Latihan</div>
+    <div class="header-stat"><span>⏱️</span> 120 Menit</div>
+    <div class="header-stat"><span>🎯</span> Pilihan Ganda, B/S &amp; Uraian</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- SCORE BAR -->
+  <div class="score-card">
+    <div class="score-info">
+      <h2>📊 Skor Kamu</h2>
+      <p>Jawab semua soal, lalu klik <strong>Hitung Nilai</strong></p>
+    </div>
+    <div class="score-display">
+      <div>
+        <div class="score-num" id="scoreDisplay">—</div>
+        <div class="score-sub">dari 100</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button class="btn-primary" onclick="hitungNilai()">Hitung Nilai 🎉</button>
+        <button class="btn-reset" onclick="resetSemua()">⟳ Ulangi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div style="background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 24px;margin-bottom:24px;">
+    <div class="progress-text">
+      <span>Progress Menjawab</span>
+      <span id="progressText">0 / 40 soal</span>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="progressBar" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- ====== RINGKASAN MATERI ====== -->
+  <div class="section-label">
+    <div class="icon" style="background:var(--primary-light)">📖</div>
+    <div>
+      <h3>Ringkasan Materi Ujian</h3>
+      <p>Pelajari dulu sebelum mengerjakan soal!</p>
+    </div>
+  </div>
+
+  <div class="materi-grid">
+    <div class="materi-card">
+      <h4>👁️ Panca Indra (Kelas 5)</h4>
+      <ul>
+        <li><strong>Mata:</strong> terdiri dari kornea, pupil, lensa, retina, saraf optik. Fungsi: menerima cahaya dan membentuk bayangan.</li>
+        <li><strong>Telinga:</strong> terdiri dari daun telinga, gendang telinga, tulang pendengaran, rumah siput (koklea).</li>
+        <li>Cara merawat: tidak membaca terlalu dekat, menghindari suara keras, menjaga kebersihan.</li>
+      </ul>
+    </div>
+    <div class="materi-card green">
+      <h4>🌿 Ekosistem &amp; Rantai Makanan (Kelas 5)</h4>
+      <ul>
+        <li>Ekosistem = komponen biotik (makhluk hidup) + abiotik (lingkungan).</li>
+        <li>Rantai makanan: produsen → konsumen 1 → konsumen 2 → pengurai.</li>
+        <li>Gangguan populasi dalam ekosistem sawah berdampak pada keseimbangan rantai makanan.</li>
+      </ul>
+    </div>
+    <div class="materi-card purple">
+      <h4>🔬 Sifat Cahaya &amp; Bunyi (Kelas 5)</h4>
+      <ul>
+        <li>Cahaya merambat lurus, dapat dipantulkan, dibiaskan, diuraikan (dispersi), dan menembus benda bening.</li>
+        <li>Bunyi merambat melalui medium (padat, cair, gas), dapat dipantulkan (gema).</li>
+      </ul>
+    </div>
+    <div class="materi-card teal">
+      <h4>🗺️ Peta &amp; Geografi Indonesia (Kelas 5)</h4>
+      <ul>
+        <li>Komponen peta: judul, skala, legenda, arah mata angin, koordinat.</li>
+        <li>Letak geografis Indonesia: diantara 2 samudra &amp; 2 benua → iklim tropis, lalu lintas perdagangan.</li>
+        <li>Letak astronomis: 6°LU–11°LS dan 95°BT–141°BT.</li>
+      </ul>
+    </div>
+    <div class="materi-card accent">
+      <h4>🫁 Organ Pernapasan &amp; Pencernaan (Kelas 5)</h4>
+      <ul>
+        <li>Pernapasan: hidung → tenggorokan → bronkus → paru-paru. Penyakit: TBC (Tuberkulosis), asma, bronkitis.</li>
+        <li>Pencernaan: mulut → kerongkongan → lambung → usus halus → usus besar → anus.</li>
+      </ul>
+    </div>
+    <div class="materi-card">
+      <h4>🌡️ Iklim &amp; Perubahannya (Kelas 5)</h4>
+      <ul>
+        <li>Musim kemarau: kekeringan, kebakaran hutan, kekurangan air.</li>
+        <li>Musim hujan: banjir, tanah longsor, penyakit DBD meningkat.</li>
+        <li>Perubahan iklim global: suhu bumi naik, es kutub mencair, permukaan laut naik.</li>
+      </ul>
+    </div>
+    <div class="materi-card green">
+      <h4>🦴 Sistem Gerak Manusia (Kelas 6)</h4>
+      <ul>
+        <li>Rangka: tulang rawan &amp; tulang keras. Fungsi: penyangga, pelindung, tempat melekat otot.</li>
+        <li>Sendi: sendi peluru (bahu), engsel (lutut), putar (leher), pelana (ibu jari).</li>
+        <li>Kelainan: osteoporosis, skoliosis, kifosis, lordosis.</li>
+      </ul>
+    </div>
+    <div class="materi-card purple">
+      <h4>⚡ Energi Alternatif (Kelas 6)</h4>
+      <ul>
+        <li>Energi terbarukan: matahari, angin, air, panas bumi, biomassa.</li>
+        <li>Hemat energi: matikan lampu saat tidak digunakan, pakai panel surya, transportasi umum.</li>
+        <li>Manfaat: mengurangi polusi, hemat biaya, menjaga sumber daya alam.</li>
+      </ul>
+    </div>
+    <div class="materi-card teal">
+      <h4>🪐 Tata Surya &amp; Rotasi/Revolusi (Kelas 6)</h4>
+      <ul>
+        <li>Rotasi bumi: siang &amp; malam, pembagian zona waktu (WIB, WITA, WIT).</li>
+        <li>Revolusi bumi: pergantian musim, rasi bintang berubah.</li>
+        <li>Planet: Merkurius, Venus, Bumi, Mars, Yupiter, Saturnus, Uranus, Neptunus.</li>
+      </ul>
+    </div>
+    <div class="materi-card accent">
+      <h4>🏴 Sejarah Perjuangan Indonesia (Kelas 6)</h4>
+      <ul>
+        <li>Bangsa asing pertama: Portugis ke Maluku (rempah-rempah), disusul Belanda &amp; Inggris.</li>
+        <li>Proklamasi kemerdekaan: 17 Agustus 1945, naskah disusun di rumah Laksamana Maeda.</li>
+        <li>Tokoh: Soekarno, Hatta, Ahmad Soebardjo, Fatmawati, Laksamana Maeda.</li>
+        <li>Mempertahankan kemerdekaan: diplomasi (KMB, Perjanjian Renville) dan perlawanan fisik.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ====== SOAL PILIHAN GANDA ====== -->
+  <div class="section-label">
+    <div class="icon" style="background:var(--primary-light)">🔘</div>
+    <div>
+      <h3>A. Pilihan Ganda (PG)</h3>
+      <p>Pilih satu jawaban yang paling tepat · Soal 1–15</p>
+    </div>
+  </div>
+
+  <!-- SOAL 1 -->
+  <div class="q-card" id="q1">
+    <div class="q-header">
+      <div class="q-num">1</div>
+      <div>
+        <div class="q-type-badge badge-pg">Pilihan Ganda</div>
+        <span class="kelas-badge k5">Kelas 5</span>
+        <div class="q-text">Perhatikan gambar penampang telinga berikut ini! Bagian telinga yang berfungsi mengubah getaran suara menjadi sinyal saraf menuju otak adalah...</div>
+      </div>
+    </div>
+    <!-- SVG Telinga -->
+    <div class="illustration">
+      <svg width="340" height="160" viewBox="0 0 340 160" xmlns="http://www.w3.org/2000/svg">
+        <rect width="340" height="160" rx="10" fill="#dbeafe"/>
+        <!-- Outer ear shape -->
+        <path d="M30 80 Q50 20 90 30 Q120 38 115 80 Q110 120 90 130 Q70 138 55 120 Q40 105 50 90 Q58 78 70 82 Q80 85 78 75 Q76 65 65 68 Q50 72 48 85" stroke="#2563eb" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- Canal -->
+        <rect x="110" y="70" width="60" height="20" rx="10" fill="#93c5fd"/>
+        <!-- Eardrum -->
+        <ellipse cx="175" cy="80" rx="8" ry="18" fill="#60a5fa" stroke="#2563eb" stroke-width="2"/>
+        <text x="185" y="72" font-size="9" fill="#1e40af" font-weight="bold">Gendang</text>
+        <text x="185" y="82" font-size="9" fill="#1e40af" font-weight="bold">Telinga</text>
+        <!-- Ossicles -->
+        <circle cx="205" cy="80" r="5" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
+        <circle cx="220" cy="76" r="5" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
+        <circle cx="234" cy="72" r="5" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
+        <line x1="210" y1="80" x2="215" y2="77" stroke="#b45309" stroke-width="1.5"/>
+        <line x1="225" y1="76" x2="229" y2="73" stroke="#b45309" stroke-width="1.5"/>
+        <text x="198" y="98" font-size="9" fill="#b45309" font-weight="bold">Tulang Pendengaran</text>
+        <!-- Cochlea -->
+        <path d="M245 72 Q265 55 280 72 Q295 88 278 100 Q262 112 250 100 Q240 88 252 82" stroke="#7c3aed" stroke-width="2.5" fill="none"/>
+        <text x="252" y="120" font-size="9" fill="#7c3aed" font-weight="bold">Koklea</text>
+        <!-- Nerve -->
+        <path d="M280 80 Q305 80 320 80" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="4"/>
+        <text x="298" y="76" font-size="9" fill="#16a34a" font-weight="bold">Saraf</text>
+        <!-- Labels A B C D -->
+        <text x="170" y="50" font-size="11" fill="#1e40af" font-weight="900">A</text>
+        <text x="208" y="55" font-size="11" fill="#b45309" font-weight="900">B</text>
+        <text x="255" y="52" font-size="11" fill="#7c3aed" font-weight="900">C</text>
+        <text x="315" y="72" font-size="11" fill="#16a34a" font-weight="900">D</text>
+      </svg>
+      <p>Ilustrasi bagian-bagian telinga (skematik)</p>
+    </div>
+    <div class="options" id="opts1">
+      <div class="opt" onclick="pilihJawaban(1,'A',this)"><div class="opt-label">A</div><div class="opt-text">Gendang telinga (membran timpani)</div></div>
+      <div class="opt" onclick="pilihJawaban(1,'B',this)"><div class="opt-label">B</div><div class="opt-text">Tulang pendengaran (maleus, inkus, stapes)</div></div>
+      <div class="opt" onclick="pilihJawaban(1,'C',this)"><div class="opt-label">C</div><div class="opt-text">Rumah siput (koklea)</div></div>
+      <div class="opt" onclick="pilihJawaban(1,'D',this)"><div class="opt-label">D</div><div class="opt-text">Saluran setengah lingkaran</div></div>
+    </div>
+    <div class="q-actions">
+      <button class="btn-check" onclick="cekJawaban(1,'C')" id="btn1">Cek Jawaban</button>
+      <button class="btn-show-answer" onclick="tampilkanJawaban(1,'C','Koklea (rumah siput) adalah organ yang mengubah getaran mekanik dari tulang pendengaran menjadi impuls saraf yang dikirim ke otak melalui saraf pendengaran.')">Lihat Jawaban</button>
+    </div>
+    <div class="feedback" id="fb1"></div>
+  </div>
+
+  <!-- SOAL 2 -->
+  <div class="q-card" id="q2">
+    <div class="q-header">
+      <div class="q-num">2</div>
+      <div>
+        <div class="q-type-badge badge-pg">Pilihan Ganda</div>
+        <span class="kelas-badge k5">Kelas 5</span>
+        <div class="q-text">Perhatikan gambar penampang mata berikut! Bagian mata yang ditunjuk panah berfungsi mengatur banyak sedikitnya cahaya yang masuk ke dalam mata adalah...</div>
+      </div>
+    </div>
+    <div class="illustration">
+      <svg width="300" height="150" viewBox="0 0 300 150" xmlns="http://www.w3.org/2000/svg">
+        <rect width="300" height="150" rx="10" fill="#ecfdf5"/>
+        <!-- Eye shape -->
+        <ellipse cx="130" cy="75" rx="75" ry="50" fill="#fff" stroke="#16a34a" stroke-width="2.5"/>
+        <!-- Iris -->
+        <circle cx="130" cy="75" r="28" fill="#6ee7b7" stroke="#16a34a" stroke-width="1.5"/>
+        <!-- Pupil -->
+        <circle cx="130" cy="75" r="13" fill="#1e293b"/>
+        <!-- Cornea -->
+        <path d="M55 75 Q80 45 130 47" stroke="#059669" stroke-width="2" fill="none" stroke-dasharray="3"/>
+        <!-- Lens -->
+        <ellipse cx="130" cy="75" rx="10" ry="20" fill="none" stroke="#0ea5e9" stroke-width="2"/>
+        <!-- Retina -->
+        <path d="M183 45 Q215 75 183 105" stroke="#f59e0b" stroke-width="3" fill="none"/>
+        <!-- Labels -->
+        <text x="60" y="44" font-size="10" fill="#059669" font-weight="bold">A-Kornea</text>
+        <text x="118" y="35" font-size="10" fill="#16a34a" font-weight="bold">B-Iris/Pupil</text>
+        <text x="108" y="118" font-size="10" fill="#0ea5e9" font-weight="bold">C-Lensa</text>
+        <text x="200" y="65" font-size="10" fill="#b45309" font-weight="bold">D-Retina</text>
+        <!-- Arrow to iris/pupil -->
+        <line x1="130" y1="75" x2="130" y2="38" stroke="#dc2626" stroke-width="2"/>
+        <polygon points="130,30 126,38 134,38" fill="#dc2626"/>
+      </svg>
+      <p>Ilustrasi bagian-bagian mata (skematik)</p>
+    </div>
+    <div class="options" id="opts2">
+      <div class="opt" onclick="pilihJawaban(2,'A',this)"><div class="opt-label">A</div><div class="opt-text">Kornea – melindungi bagian dalam mata</div></div>
+      <div class="opt" onclick="pilihJawaban(2,'B',this)"><div class="opt-label">B</div><div class="opt-text">Iris – mengatur besar kecilnya pupil</div></div>
+      <div class="opt" onclick="pilihJawaban(2,'C',this)"><div class="opt-label">C</div><div class="opt-text">Lensa – memfokuskan bayangan</div></div>
+      <div class="opt" onclick="pilihJawaban(2,'D',this)"><div class="opt-label">D</div><div class="opt-text">Retina – menerima bayangan</div></div>
+    </div>
+    <div class="q-actions">
+      <button class="btn-check" onclick="cekJawaban(2,'B')" id="btn2">Cek Jawaban</button>
+      <button class="btn-show-answer" onclick="tampilkanJawaban(2,'B','Iris adalah bagian mata yang berwarna dan berfungsi mengatur besar kecilnya pupil sehingga mengontrol jumlah cahaya yang masuk ke dalam mata.')">Lihat Jawaban</button>
+    </div>
+    <div class="feedback" id="fb2"></div>
+  </div>
+
+  <!-- SOAL 3 -->
+  <div class="q-card" id="q3">
+    <div class="q-header">
+      <div class="q-num">3</div>
+      <div>
+        <div class="q-type-badge badge-pg">Pilihan Ganda</div>
+        <span class="kelas-badge k5">Kelas 5</span>
+        <div class="q-text">Salah satu akibat letak geografis Indonesia yang berada di antara dua samudra dan dua benua adalah...</div>
+      </div>
+    </div>
+    <div class="options" id="opts3">
+      <div class="opt" onclick="pilihJawaban(3,'A',this)"><div class="opt-label">A</div><div class="opt-text">Indonesia hanya memiliki satu musim</div></div>
+      <div class="opt" onclick="pilihJawaban(3,'B',this)"><div class="opt-label">B</div><div class="opt-text">Indonesia menjadi jalur perdagangan internasional yang ramai</div></div>
+      <div class="opt" onclick="pilihJawaban(3,'C',this)"><div class="opt-label">C</div><div class="opt-text">Indonesia tidak memiliki keanekaragaman hayati</div></div>
+      <div class="opt" onclick="pilihJawaban(3,'D',this)"><div class="opt-label">D</div><div class="opt-text">Indonesia memiliki iklim subtropis</div></div>
+    </div>
+    <div class="q-actions">
+      <button class="btn-check" onclick="cekJawaban(3,'B')" id="btn3">Cek Jawaban</button>
+      <button class="btn-show-answer" onclick="tampilkanJawaban(3,'B','Letak geografis Indonesia di antara Samudra Hindia dan Pasifik serta Benua Asia dan Australia menjadikannya jalur perdagangan internasional yang sangat strategis dan ramai.')">Lihat Jawaban</button>
+    </div>
+    <div class="feedback" id="fb3"></div>
+  </div>
+
+  <!-- SOAL 4 -->
+  <div class="q-card" id="q4">
+    <div class="q-header">
+      <div class="q-num">4</div>
+      <div>
+        <div class="q-type-badge badge-pg">Pilihan Ganda</div>
+        <span class="kelas-badge k5">Kelas 5</span>
+        <div class="q-text">Perhatikan jaring-jaring makanan berikut: Padi → Tikus → Ular → Elang. Jika populasi ular menurun drastis akibat diburu, dampak yang terjadi pada ekosistem sawah adalah...</div>
+      </div>
+    </div>
+    <div class="illustration" style="background:#fef9c3;">
+      <svg width="320" height="80" viewBox="0 0 320 80" xmlns="http://www.w3.org/2000/svg">
+        <rect width="320" height="80" rx="8" fill="#fef9c3"/>
+        <rect x="10" y="25" width="60" height="30" rx="8" fill="#86efac"/><text x="40" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">🌾 Padi</text>
+        <rect x="85" y="25" width="60" height="30" rx="8" fill="#fca5a5"/><text x="115" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">🐀 Tikus</text>
+        <rect x="160" y="25" width="60" height="30" rx="8" fill="#a5b4fc"/><text x="190" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#3730a3">🐍 Ular</text>
+        <rect x="235" y="25" width="75" height="30" rx="8" fill="#fde68a"/><text x="272" y="44" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">🦅 Elang</text>
+        <line x1="70" y1="40" x2="85" y2="40" stroke="#374151" stroke-width="2" marker-end="url(#arr)"/>
+        <line x1="145" y1="40" x2="160" y2="40" stroke="#374151" stroke-width="2"/>
+        <line x1="220" y1="40" x2="235" y2="40" stroke="#374151" stroke-width="2"/>
+        <defs><marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#374151"/></marker></defs>
+      </svg>
+      <p>Rantai makanan ekosistem sawah</p>
+    </div>
+    <div class="options" id="opts4">
+      <div class="opt" onclick="pilihJawaban(4,'A',this)"><div class="opt-label">A</div><div class="opt-text">Populasi padi meningkat pesat</div></div>
+      <div class="opt" onclick="pilihJawaban(4,'B',this)"><div class="opt-label">B</div><div class="opt-text">Populasi tikus meningkat dan padi berkurang</div></div>
+      <div class="opt" onclick="pilihJawaban(4,'C',this)"><div class="opt-label">C</div><div class="opt-text">Populasi elang meningkat karena tidak ada saingan</div></div>
+      <div class="opt" onclick="pilihJawaban(4,'D',this)"><div class="opt-label">D</div><div class="opt-text">Populasi tikus dan elang sama-sama berkurang</div></div>
+    </div>
+    <div class="q-actions">
+      <button class="btn-check" onclick="cekJawaban(4,'B')" id="btn4">Cek Jawaban</button>
+      <button class="btn-show-answer" onclick="tampilkanJawaban(4,'B','Jika ular berkurang, tidak ada yang memangsa tikus sehingga populasi tikus meningkat. Tikus yang banyak akan memakan lebih banyak padi sehingga padi berkurang.')">Lihat Jawaban</button>
+    </div>
+    <div class="feedback" id="fb4"></div>
+  </div>
+
+  <!-- SOAL 5 -->
+  <div class="q-card" id="q5">
+    <div class="q-header">
+      <div class="q-num">5</div>
+      <div>
+        <div class="q-type-badge badge-pg">Pilihan Ganda</div>
+        <span class="kelas-badge k5">Kelas 5</span>
+        <div class="q-text">Cara yang tepat untuk menjaga kesehatan mata agar tidak mudah lelah saat membaca adalah...</div>
+      </div>
+    </div>
+    <div class="options" id="opts5">
+      <div class="opt" onclick="pilihJawaban(5,'A',this)"><div class="opt-label">A</div><div class="opt-text">Membaca buku dengan jarak 10 cm dari mata</div></div>
+      <div class="opt" onclick="pilihJawaban(5,'B',this)"><div class="opt-label">B</div><div class="opt-text">Membaca di tempat yang gelap agar tidak terganggu</div></div>
+      <div class="opt" onclick="pilihJawaban(5,'C',this)"><div class="opt-label">C</div><div class="opt-text">Membaca dengan jarak 30–35 cm dan pencahayaan cukup</div></div>
+      <div class="opt" onclick="pilihJawaban(5,'D',this)"><div class="opt-label">D</div><div class="opt-text">Menggunakan layar ponsel semalaman untuk melatih mata</div></div>
+    </div>
+    <div class="q-actions">
+      <button class="btn-check" onclick="cekJawaban(5,'C')" id="btn5">Cek Jawaban</button>
+      <button class="btn-show-answer" onclick="tampilkanJawaban(5,'C','Jarak baca ideal adalah 30–35 cm dengan pencahayaan yang cukup untuk menjaga kesehatan mata dan mencegah rabun jauh.')">Lihat Jawaban</button>
+    </div>
+    <div class="feedback" id="fb5"></div>
+  </div>
+
+  <!-- SOAL 6 -->
+  <div class="q-card" id="q6">
+    <div class="q-header">
+      <div class="q-num">6</div>
+      <div>
+        <div class="q-type-badge badge-pg">Pilihan Ganda</div>
+        <span class="kelas-badge k5">Kelas 5</span>
+        <div class="q-text">Salah satu contoh akulturasi budaya yang terlihat pada warisan budaya Indonesia adalah...</div>
+      </div>
+    </div>
+    <div class="options" id="opts6">
+      <div class="opt" onclick="pilihJawaban(6,'A',this)"><div class="opt-label">A</div><div class="opt-text">Tari Saman dari Aceh yang murni budaya lokal</div></div>
+      <div class="opt" onclick="pilihJawaban(6,'B',this)"><div class="opt-label">B</div><div class="opt-text">Masjid Menara Kudus yang memadukan arsitektur Hindu dan Islam</div></div>
+      <div class="opt" onclick="pilihJawaban(6,'C',this)"><div class="opt-label">C</div><div class="opt-text">Batik Solo yang hanya dipengaruhi budaya Jawa</div></div>
+      <div class="opt" onclick="pilihJawaban(6,'D',this)"><div class="opt-label">D</div><div class="opt-text">Bahasa Melayu yang hanya berkembang di Sumatera</div></div>
+    </div>
+    <div class="q-actions">
+      <button class="btn-check" onclick="cekJawaban(6,'B')" id="btn6">Cek Jawaban</button>
+      <button class="btn-show-answer" onclick="tampilkanJawaban(6,'B','Masjid Menara Kudus adalah contoh nyata akulturasi: menaranya berbentuk candi Hindu namun digunakan sebagai masjid Islam, mencerminkan perpaduan dua budaya.')">Lihat Jawaban</button>
+    </div>
+    <div class="feedback" id="fb6"></div>
+  </div>
+
+  <!-- SOAL 7 -->
+  <div class="q-card" id="q7">
+    <div class="q-header">
+      <div class="q-num">7</div>
+      <div>
+        <div class="q-type-badge badge-pg">Pilihan Ganda</div>
+        <span class="kelas-badge k6">Kelas 6</span>
+        <div class="q-text">Sendi yang memungkinkan gerakan seperti membuka dan menutup (satu arah gerak), contohnya pada sendi lutut, disebut sendi...</div>
+      </div>
+    </div>
+    <div class="options" id="opts7">
+      <div class="opt" onclick="pilihJawaban(7,'A',this)"><div class="opt-label">A</div><div class="opt-text">Sendi peluru</div></div>
+      <div class="opt" onclick="pilihJawaban(7,'B',this)"><div class="opt-label">B</div><div class="opt-text">Sendi pelana</div></div>
+      <div class="opt" onclick="pilihJawaban(7,'C',this)"><div class="opt-label">C</div><div class="opt-text">Sendi engsel</div></div>
+      <div class="opt" onclick="pilihJawaban(7,'D',this)"><div class="opt-label">D</div><div class="opt-text">Sendi putar</div></div>
+    </div>
+    <div class="q-actions">
+      <button class="btn-check" onclick="cekJawaban(7,'C')" id="btn7">Cek Jawaban</button>
+      <button class="btn-show-answer" onclick="tampilkanJawaban(7,'C','Sendi engsel memungkinkan gerak hanya ke satu arah (seperti engsel pintu). Contohnya: sendi lutut dan siku.')">Lihat Jawaban</button>
+    </div>
+    <div class="feedback" id="fb7"></div>
+  </div>
+
+  <!-- SOAL 8 -->
+  <div class="q-card" id="q8">
+    <div class="q-header">
+      <div class="q-num">8</div>
+      <div>
+        <div class="q-type-badge badge-pg">Pilihan Ganda</div>
+        <span class="kelas-badge k6">Kelas 6</span>
+        <div class="q-text">Jika sebuah keluarga membiasakan mematikan lampu saat siang hari dan mencabut steker alat elektronik yang tidak dipakai, manfaat utama yang dirasakan adalah...</div>
+      </div>
+    </div>
+    <div class="options" id="opts8">
+      <div class="opt" onclick="pilihJawaban(8,'A',this)"><div class="opt-label">A</div><div class="opt-text">Listrik di rumah menjadi lebih terang</div></div>
+      <div class="opt" onclick="pilihJawaban(8,'B',this)"><div class="opt-label">B</div><div class="opt-text">Tagihan listrik berkurang dan sumber energi lebih terjaga</div></div>
+      <div class="opt" onclick="pilihJawaban(8,'C',this)"><div class="opt-label">C</div><div class="opt-text">Peralatan elektronik menjadi lebih cepat rusak</div></div>
+      <div class="opt" onclick="pilihJawaban(8,'D',this)"><div class="opt-label">D</div><div class="opt-text">Tidak ada manfaatnya sama sekali</div></div>
+    </div>
+    <div class="q-actions">
+      <button class="btn-check" onclick="cekJawaban(8,'B')" id="btn8">Cek Jawaban</button>
+      <button class="btn-show-answer" onclick="tampilkanJawaban(8,'B','Menghemat listrik mengurangi tagihan rumah tangga sekaligus mengurangi penggunaan bahan bakar fosil untuk pembangkit listrik, sehingga sumber energi lebih terjaga.')">Lihat Jawaban</button>
+    </div>
+    <div class="feedback" id="fb8"></div>
+  </div>
+
+  <!-- SOAL 9 -->
+  <div class="q-card" id="q9">
+    <div class="q-header">
+      <div class="q-num">9</div>
+      <div>
+        <div class="q-type-badge badge-pg">Pilihan Ganda</div>
+        <span class="kelas-badge k6">Kelas 6</span>
+        <div class="q-text">Jika masyarakat terbiasa menggunakan energi alternatif seperti panel surya dan kincir angin untuk kehidupan sehari-hari, kemungkinan yang akan terjadi adalah...</div>
+      </div>
+    </div>
+    <div class="options" id="opts9">
+      <div class="opt" onclick="pilihJawaban(9,'A',this)"><div class="opt-label">A</div><div class="opt-text">Polusi udara meningkat karena pembakaran bahan bakar fosil</div></div>
+      <div class="opt" onclick="pilihJawaban(9,'B',this)"><div class="opt-label">B</div><div class="opt-text">Cadangan bahan bakar fosil semakin cepat habis</div></div>
+      <div class="opt" onclick="pilihJawaban(9,'C',this)"><div class="opt-label">C</div><div class="opt-text">Polusi berkurang dan ketergantungan pada bahan bakar fosil menurun</div></div>
+      <div class="opt" onclick="pilihJawaban(9,'D',this)"><div class="opt-label">D</div><div class="opt-text">Biaya listrik menjadi sangat mahal</div></div>
+    </div>
+    <div class="q-actions">
+      <button class="btn-check" onclick="cekJawaban(9,'C')" id="btn9">Cek Jawaban</button>
+      <button class="btn-show-answer" onclick="tampilkanJawaban(9,'C','Energi alternatif (terbarukan) ramah lingkungan karena tidak menghasilkan polusi dan tidak akan habis, sehingga mengurangi ketergantungan pada bahan bakar fosil.')">Lihat Jawaban</button>
+    </div>
+    <div class="feedback" id="fb9"></div>
+  </div>
+
+  <!-- SOAL 10 -->
+  <div class="q-card" id="q10">
+    <div class="q-header">
+      <div class="q-num">10</div>
+      <div>
+        <div class="q-type-badge badge-pg">Pilihan Ganda</div>
+        <span class="kelas-badge k6">Kelas 6</span>
+        <div class="q-text">Upaya mempertahankan kemerdekaan Indonesia secara diplomasi ditunjukkan oleh...</div>
+      </div>
+    </div>
+    <div class="options" id="opts10">
+      <div class="opt" onclick="pilihJawaban(10,'A',this)"><div class="opt-label">A</div><div class="opt-text">Pertempuran Surabaya 10 November 1945</div></div>
+      <div class="opt" onclick="pilihJawaban(10,'B',this)"><div class="opt-label">B</div><div class="opt-text">Perjanjian Renville dan Konferensi Meja Bundar (KMB)</div></div>
+      <div class="opt" onclick="pilihJawaban(10,'C',this)"><div class="opt-label">C</div><div class="opt-text">Pertempuran Ambarawa melawan sekutu</div></div>
+      <div class="opt" onclick="pilihJawaban(10,'D',this)"><div class="opt-label">D</div><div class="opt-text">Serangan Umum 1 Maret 1949 di Yogyakarta</div></div>
+    </div>
+    <div class="q-actions">
+      <button class="btn-check" onclick="cekJawaban(10,'B')" id="btn10">Cek Jawaban</button>
+      <button class="btn-show-answer" onclick="tampilkanJawaban(10,'B','Diplomasi dilakukan melalui perundingan, seperti Perjanjian Renville (1948) dan KMB di Den Haag (1949) yang menghasilkan pengakuan kedaulatan Indonesia oleh Belanda.')">Lihat Jawaban</button>
+    </div>
+    <div class="feedback" id="fb10"></div>
+  </div>
+
+  <!-- SOAL 11 -->
+  <div class="q-card" id="q11">
+    <div class="q-header">
+      <div class="q-num">11</div>
+      <div>
+        <div class="q-type-badge badge-pg">Pilihan Ganda</div>
+        <span class="kelas-badge k6">Kelas 6</span>
+        <div class="q-text">Tokoh yang membacakan teks proklamasi kemerdekaan Indonesia pada tanggal 17 Agustus 1945 adalah...</div>
+      </div>
+    </div>
+    <div class="options" id="opts11">
+      <div class="opt" onclick="pilihJawaban(11,'A',this)"><div class="opt-label">A</div><div class="opt-text">Mohammad Hatta dan Ahmad Soebardjo</div></div>
+      <div class="opt" onclick="pilihJawaban(11,'B',this)"><div class="opt-label">B</div><div class="opt-text">Soekarno dan Mohammad Hatta</div></div>
+      <div class="opt" onclick="pilihJawaban(11,'C',this)"><div class="opt-label">C</div><div class="opt-text">Soekarno dan Fatmawati</div></div>
+      <div class="opt" onclick="pilihJawaban(11,'D',this)"><div class="opt-label">D</div><div class="opt-text">Ahmad Soebardjo dan Sutan Syahrir</div></div>
+    </div>
+    <div class="q-actions">
+      <button class="btn-check" onclick="cekJawaban(11,'B')" id="btn11">Cek Jawaban</button>
+      <button class="btn-show-answer" onclick="tampilkanJawaban(11,'B','Teks proklamasi kemerdekaan Indonesia dibacakan oleh Ir. Soekarno dan didampingi oleh Drs. Mohammad Hatta pada 17 Agustus 1945 di Jalan Pegangsaan Timur No. 56 Jakarta.')">Lihat Jawaban</button>
+    </div>
+    <div class="feedback" id="fb11"></div>
+  </div>
+
+  <!-- SOAL 12 -->
+  <div class="q-card" id="q12">
+    <div class="q-header">
+      <div class="q-num">12</div>
+      <div>
+        <div class="q-type-badge badge-pg">Pilihan Ganda</div>
+        <span class="kelas-badge k5">Kelas 5</span>
+        <div class="q-text">Aktivitas manusia yang paling banyak menyebabkan kerusakan lingkungan adalah...</div>
+      </div>
+    </div>
+    <div class="options" id="opts12">
+      <div class="opt" onclick="pilihJawaban(12,'A',this)"><div class="opt-label">A</div><div class="opt-text">Menanam pohon di lahan kosong</div></div>
+      <div class="opt" onclick="pilihJawaban(12,'B',this)"><div class="opt-label">B</div><div class="opt-text">Penebangan hutan secara liar dan pembakaran lahan</div></div>
+      <div class="opt" onclick="pilihJawaban(12,'C',this)"><div class="opt-label">C</div><div class="opt-text">Membuat taman di lingkungan sekolah</div></div>
+      <div class="opt" onclick="pilihJawaban(12,'D',this)"><div class="opt-label">D</div><div class="opt-text">Menggunakan pupuk organik untuk pertanian</div></div>
+    </div>
+    <div class="q-actions">
+      <button class="btn-check" onclick="cekJawaban(12,'B')" id="btn12">Cek Jawaban</button>
+      <button class="btn-show-answer" onclick="tampilkanJawaban(12,'B','Penebangan hutan liar (illegal logging) dan pembakaran lahan menyebabkan kerusakan ekosistem, erosi tanah, banjir, dan pemanasan global.')">Lihat Jawaban</button>
+    </div>
+    <div class="feedback" id="fb12"></div>
+  </div>
+
+  <!-- SOAL 13 -->
+  <div class="q-card" id="q13">
+    <div class="q-header">
+      <div class="q-num">13</div>
+      <div>
+        <div class="q-type-badge badge-pg">Pilihan Ganda</div>
+        <span class="kelas-badge k5">Kelas 5</span>
+        <div class="q-text">Aktivitas ekonomi yang paling cocok dilakukan di daerah dataran tinggi Indonesia adalah...</div>
+      </div>
+    </div>
+    <div class="options" id="opts13">
+      <div class="opt" onclick="pilihJawaban(13,'A',this)"><div class="opt-label">A</div><div class="opt-text">Perikanan laut dan tambak udang</div></div>
+      <div class="opt" onclick="pilihJawaban(13,'B',this)"><div class="opt-label">B</div><div class="opt-text">Perkebunan teh, kopi, dan sayuran</div></div>
+      <div class="opt" onclick="pilihJawaban(13,'C',this)"><div class="opt-label">C</div><div class="opt-text">Pertambangan minyak bumi lepas pantai</div></div>
+      <div class="opt" onclick="pilihJawaban(13,'D',this)"><div class="opt-label">D</div><div class="opt-text">Industri pengolahan baja</div></div>
+    </div>
+    <div class="q-actions">
+      <button class="btn-check" onclick="cekJawaban(13,'B')" id="btn13">Cek Jawaban</button>
+      <button class="btn-show-answer" onclick="tampilkanJawaban(13,'B','Dataran tinggi memiliki suhu sejuk dan curah hujan tinggi, cocok untuk perkebunan teh, kopi, sayuran, dan bunga. Contoh: dataran tinggi Dieng, Puncak, Malang.')">Lihat Jawaban</button>
+    </div>
+    <div class="feedback" id="fb13"></div>
+  </div>
+
+  <!-- SOAL 14 -->
+  <div class="q-card" id="q14">
+    <div class="q-header">
+      <div class="q-num">14</div>
+      <div>
+        <div class="q-type-badge badge-pg">Pilihan Ganda</div>
+        <span class="kelas-badge k6">Kelas 6</span>
+        <div class="q-text">Komponen yang HARUS ada dalam sebuah peta agar pembaca dapat menentukan arah mata angin adalah...</div>
+      </div>
+    </div>
+    <div class="options" id="opts14">
+      <div class="opt" onclick="pilihJawaban(14,'A',this)"><div class="opt-label">A</div><div class="opt-text">Judul peta</div></div>
+      <div class="opt" onclick="pilihJawaban(14,'B',this)"><div class="opt-label">B</div><div class="opt-text">Skala peta</div></div>
+      <div class="opt" onclick="pilihJawaban(14,'C',this)"><div class="opt-label">C</div><div class="opt-text">Tanda/simbol arah (mata angin/kompas)</div></div>
+      <div class="opt" onclick="pilihJawaban(14,'D',this)"><div class="opt-label">D</div><div class="opt-text">Nama pembuat peta</div></div>
+    </div>
+    <div class="q-actions">
+      <button class="btn-check" onclick="cekJawaban(14,'C')" id="btn14">Cek Jawaban</button>
+      <button class="btn-show-answer" onclick="tampilkanJawaban(14,'C','Tanda mata angin (kompas mawar/rose) adalah komponen wajib peta agar pembaca dapat menentukan arah utara, selatan, timur, dan barat.')">Lihat Jawaban</button>
+    </div>
+    <div class="feedback" id="fb14"></div>
+  </div>
+
+  <!-- SOAL 15 -->
+  <div class="q-card" id="q15">
+    <div class="q-header">
+      <div class="q-num">15</div>
+      <div>
+        <div class="q-type-badge badge-pg">Pilihan Ganda</div>
+        <span class="kelas-badge k6">Kelas 6</span>
+        <div class="q-text">Bangsa asing yang pertama kali datang ke wilayah Kepulauan Maluku untuk mencari rempah-rempah adalah...</div>
+      </div>
+    </div>
+    <div class="options" id="opts15">
+      <div class="opt" onclick="pilihJawaban(15,'A',this)"><div class="opt-label">A</div><div class="opt-text">Belanda</div></div>
+      <div class="opt" onclick="pilihJawaban(15,'B',this)"><div class="opt-label">B</div><div class="opt-text">Inggris</div></div>
+      <div class="opt" onclick="pilihJawaban(15,'C',this)"><div class="opt-label">C</div><div class="opt-text">Portugis</div></div>
+      <div class="opt" onclick="pilihJawaban(15,'D',this)"><div class="opt-label">D</div><div class="opt-text">Spanyol</div></div>
+    </div>
+    <div class="q-actions">
+      <button class="btn-check" onclick="cekJawaban(15,'C')" id="btn15">Cek Jawaban</button>
+      <button class="btn-show-answer" onclick="tampilkanJawaban(15,'C','Bangsa Portugis adalah yang pertama tiba di Maluku pada 1512 dipimpin Antonio de Abreu untuk mencari rempah-rempah (pala, cengkeh).')">Lihat Jawaban</button>
+    </div>
+    <div class="feedback" id="fb15"></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ====== PILIHAN GANDA KOMPLEKS ====== -->
+  <div class="section-label">
+    <div class="icon" style="background:var(--purple-light)">☑️</div>
+    <div>
+      <h3>B. Pilihan Ganda Kompleks (PGK)</h3>
+      <p>Pilih SEMUA jawaban yang benar (bisa lebih dari satu) · Soal 16–25</p>
+    </div>
+  </div>
+
+  <!-- SOAL 16 -->
+  <div class="q-card" id="q16">
+    <div class="q-header">
+      <div class="q-num">16</div>
+      <div>
+        <div class="q-type-badge badge-pgk">PG Kompleks</div>
+        <span class="kelas-badge k5">Kelas 5</span>
+        <div class="q-text">Perhatikan tabel berikut! Pilihlah peristiwa yang BENAR terjadi pada musim kemarau! (Pilih semua yang benar)</div>
+      </div>
+    </div>
+    <div style="overflow-x:auto;margin:12px 0;">
+      <table style="width:100%;border-collapse:collapse;font-size:13px;">
+        <thead><tr style="background:#dbeafe;"><th style="padding:8px 12px;text-align:left;border:1px solid #bfdbfe;">Peristiwa</th><th style="padding:8px 12px;text-align:center;border:1px solid #bfdbfe;">Musim</th></tr></thead>
+        <tbody>
+          <tr style="background:#fff;"><td style="padding:8px 12px;border:1px solid #e2e8f0;">Sungai dan danau mengering</td><td style="padding:8px 12px;text-align:center;border:1px solid #e2e8f0;color:#b45309;font-weight:700;">Kemarau</td></tr>
+          <tr style="background:#f8fafc;"><td style="padding:8px 12px;border:1px solid #e2e8f0;">Banjir di pemukiman warga</td><td style="padding:8px 12px;text-align:center;border:1px solid #e2e8f0;color:#2563eb;font-weight:700;">Hujan</td></tr>
+          <tr style="background:#fff;"><td style="padding:8px 12px;border:1px solid #e2e8f0;">Kebakaran hutan meningkat</td><td style="padding:8px 12px;text-align:center;border:1px solid #e2e8f0;color:#b45309;font-weight:700;">Kemarau</td></tr>
+          <tr style="background:#f8fafc;"><td style="padding:8px 12px;border:1px solid #e2e8f0;">Tanah longsor di pegunungan</td><td style="padding:8px 12px;text-align:center;border:1px solid #e2e8f0;color:#2563eb;font-weight:700;">Hujan</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="options" id="opts16" style="gap:8px;">
+      <div class="pgk-opt" onclick="togglePGK(16,'A',this)" id="pgk16A"><div class="pgk-check">✓</div><div class="opt-text">Sungai dan danau mengering</div></div>
+      <div class="pgk-opt" onclick="togglePGK(16,'B',this)" id="pgk16B"><div class="pgk-check">✓</div><div class="opt-text">Banjir di pemukiman warga</div></div>
+      <div class="pgk-opt" onclick="togglePGK(16,'C',this)" id="pgk16C"><div class="pgk-check">✓</div><div class="opt-text">Kebakaran hutan meningkat</div></div>
+      <div class="pgk-opt" onclick="togglePGK(16,'D',this)" id="pgk16D"><div class="pgk-check">✓</div><div class="opt-text">Tanah longsor di pegunungan</div></div>
+    </div>
+    <div class="q-actions">
+      <button class="btn-check" onclick="cekPGK(16,['A','C'])" id="btn16">Cek Jawaban</button>
+      <button class="btn-show-answer" onclick="tampilkanJawaban(16,'A dan C','Pada musim kemarau: sungai/danau mengering (A) dan kebakaran hutan meningkat (C). Banjir dan tanah longsor adalah fenomena musim hujan.')">Lihat Jawaban</button>
+    </div>
+    <div class="feedback" id="fb16"></div>
+  </div>
+
+  <!-- SOAL 17 -->
+  <div class="q-card" id="q17">
+    <div class="q-header">
+      <div class="q-num">17</div>
+      <div>
+        <div class="q-type-badge badge-pgk">PG Kompleks</div>
+        <span class="kelas-badge k5">Kelas 5</span>
+        <div class="q-text">Organ pencernaan yang berfungsi menyerap sari makanan (nutrisi) ke dalam darah adalah... (Pilih semua yang benar)</div>
+      </div>
+    </div>
+    <div class="options" id="opts17" style="gap:8px;">
+      <div class="pgk-opt" onclick="togglePGK(17,'A',this)" id="pgk17A"><div class="pgk-check">✓</div><div class="opt-text">Lambung</div></div>
+      <div class="pgk-opt" onclick="togglePGK(17,'B',this)" id="pgk17B"><div class="pgk-check">✓</div><div class="opt-text">Usus halus (duodenum, jejunum, ileum)</div></div>
+      <div class="pgk-opt" onclick="togglePGK(17,'C',this)" id="pgk17C"><div class="pgk-check">✓</div><div class="opt-text">Usus besar (kolon)</div></div>
+      <div class="pgk-opt" onclick="togglePGK(17,'D',this)" id="pgk17D"><div class="pgk-check">✓</div><div class="opt-text">Kerongkongan (esofagus)</div></div>
+    </div>
+    <div class="q-actions">
+      <button class="btn-check" onclick="cekPGK(17,['B','C'])" id="btn17">Cek Jawaban</button>
+      <button class="btn-show-answer" onclick="tampilkanJawaban(17,'B dan C','Usus halus menyerap sari makanan (nutrisi) ke dalam darah. Usus besar menyerap air dan membentuk feses. Lambung mencerna makanan secara kimiawi dan mekanis.')">Lihat Jawaban</button>
+    </div>
+    <div class="feedback" id="fb17"></div>
+  </div>
+
+  <!-- SOAL 18 -->
+  <div class="q-card" id="q18">
+    <div class="q-header">
+      <div class="q-num">18</div>
+      <div>
+        <div class="q-type-badge badge-pgk">PG Kompleks</div>
+        <span class="kelas-badge k5">Kelas 5</span>
+        <div class="q-text">Berikut ini adalah gejala yang terjadi pada penderita penyakit TBC (Tuberkulosis). Pilihlah yang BENAR! (Pilih semua yang benar)</div>
+      </div>
+    </div>
+    <div class="options" id="opts18" style="gap:8px;">
+      <div class="pgk-opt" onclick="togglePGK(18,'A',this)" id="pgk18A"><div class="pgk-check">✓</div><div class="opt-text">Batuk berkepanjangan (lebih dari 2 minggu)</div></div>
+      <div class="pgk-opt" onclick="togglePGK(18,'B',this)" id="pgk18B"><div class="pgk-check">✓</div><div class="opt-text">Berat badan naik drastis</div></div>
+      <div class="pgk-opt" onclick="togglePGK(18,'C',this)" id="pgk18C"><div class="pgk-check">✓</div><div class="opt-text">Berkeringat di malam hari</div></div>
+      <div class="pgk-opt" onclick="togglePGK(18,'D',this)" id="pgk18D"><div class="pgk-check">✓</div><div class="opt-text">Demam ringan yang berkepanjangan</div></div>
+    </div>
+    <div class="q-actions">
+      <button class="btn-check" onclick="cekPGK(18,['A','C','D'])" id="btn18">Cek Jawaban</button>
+      <button class="btn-show-answer" onclick="tampilkanJawaban(18,'A, C, dan D','TBC disebabkan bakteri Mycobacterium tuberculosis. Gejalanya: batuk >2 minggu (A), berkeringat malam (C), demam ringan (D), dan berat badan TURUN, bukan naik.')">Lihat Jawaban</button>
+    </div>
+    <div class="feedback" id="fb18"></div>
+  </div>
+
+  <!-- SOAL 19 -->
+  <div class="q-card" id="q19">
+    <div class="q-header">
+      <div class="q-num">19</div>
+      <div>
+        <div class="q-type-badge badge-pgk">PG Kompleks</div>
+        <span class="kelas-badge k5">Kelas 5</span>
+        <div class="q-text">Berikut ini termasuk sifat-sifat cahaya yang dapat dibuktikan melalui percobaan sederhana... (Pilih semua yang benar)</div>
+      </div>
+    </div>
+    <div class="illustration" style="background:#fef3c7;">
+      <svg width="320" height="90" viewBox="0 0 320 90" xmlns="http://www.w3.org/2000/svg">
+        <rect width="320" height="90" rx="8" fill="#fef3c7"/>
+        <!-- Straight light -->
+        <text x="10" y="18" font-size="10" fill="#92400e" font-weight="700">1. Merambat Lurus</text>
+        <line x1="10" y1="30" x2="100" y2="30" stroke="#f59e0b" stroke-width="3"/>
+        <circle cx="10" cy="30" r="5" fill="#fbbf24"/>
+        <!-- Reflection -->
+        <text x="115" y="18" font-size="10" fill="#92400e" font-weight="700">2. Pemantulan</text>
+        <line x1="120" y1="55" x2="165" y2="30" stroke="#f59e0b" stroke-width="2.5"/>
+        <line x1="165" y1="55" x2="165" y2="30" stroke="#374151" stroke-width="1.5"/>
+        <line x1="165" y1="30" x2="210" y2="55" stroke="#f59e0b" stroke-width="2.5"/>
+        <rect x="155" y="55" width="20" height="5" rx="2" fill="#6b7280"/>
+        <!-- Refraction -->
+        <text x="225" y="18" font-size="10" fill="#92400e" font-weight="700">3. Pembiasan</text>
+        <line x1="240" y1="10" x2="270" y2="45" stroke="#f59e0b" stroke-width="2.5"/>
+        <line x1="270" y1="45" x2="300" y2="70" stroke="#fcd34d" stroke-width="2.5" stroke-dasharray="3"/>
+        <rect x="255" y="43" width="30" height="8" rx="3" fill="#93c5fd" opacity="0.7"/>
+        <text x="240" y="83" font-size="9" fill="#1d4ed8">(air/kaca)</text>
+      </svg>
+      <p>Ilustrasi sifat-sifat cahaya</p>
+    </div>
+    <div class="options" id="opts19" style="gap:8px;">
+      <div class="pgk-opt" onclick="togglePGK(19,'A',this)" id="pgk19A"><div class="pgk-check">✓</div><div class="opt-text">Cahaya merambat lurus</div></div>
+      <div class="pgk-opt" onclick="togglePGK(19,'B',this)" id="pgk19B"><div class="pgk-check">✓</div><div class="opt-text">Cahaya dapat menembus benda bening</div></div>
+      <div class="pgk-opt" onclick="togglePGK(19,'C',this)" id="pgk19C"><div class="pgk-check">✓</div><div class="opt-text">Cahaya dapat dibiaskan</div></div>
+      <div class="pgk-opt" onclick="togglePGK(19,'D',this)" id="pgk19D"><div class="pgk-check">✓</div><div class="opt-text">Cahaya dapat merambat tanpa medium</div></div>
+    </div>
+    <div class="q-actions">
+      <button class="btn-check" onclick="cekPGK(19,['A','B','C','D'])" id="btn19">Cek Jawaban</button>
+      <button class="btn-show-answer" onclick="tampilkanJawaban(19,'A, B, C, dan D','Semua benar! Sifat-sifat cahaya: merambat lurus, dapat dipantulkan, dibiaskan, diuraikan (dispersi), menembus benda bening, dan merambat tanpa medium (dalam vakum).')">Lihat Jawaban</button>
+    </div>
+    <div class="feedback" id="fb19"></div>
+  </div>
+
+  <!-- SOAL 20 -->
+  <div class="q-card" id="q20">
+    <div class="q-header">
+      <div class="q-num">20</div>
+      <div>
+        <div class="q-type-badge badge-pgk">PG Kompleks</div>
+        <span class="kelas-badge k6">Kelas 6</span>
+        <div class="q-text">Cara memelihara kesehatan tulang yang tepat adalah... (Pilih semua yang benar)</div>
+      </div>
+    </div>
+    <div class="options" id="opts20" style="gap:8px;">
+      <div class="pgk-opt" onclick="togglePGK(20,'A',this)" id="pgk20A"><div class="pgk-check">✓</div><div class="opt-text">Konsumsi makanan kaya kalsium (susu, ikan, sayuran hijau)</div></div>
+      <div class="pgk-opt" onclick="togglePGK(20,'B',this)" id="pgk20B"><div class="pgk-check">✓</div><div class="opt-text">Berjemur di pagi hari untuk mendapatkan vitamin D</div></div>
+      <div class="pgk-opt" onclick="togglePGK(20,'C',this)" id="pgk20C"><div class="pgk-check">✓</div><div class="opt-text">Olahraga rutin seperti berjalan kaki atau berenang</div></div>
+      <div class="pgk-opt" onclick="togglePGK(20,'D',this)" id="pgk20D"><div class="pgk-check">✓</div><div class="opt-text">Sering mengangkat beban berat tanpa teknik yang benar</div></div>
+    </div>
+    <div class="q-actions">
+      <button class="btn-check" onclick="cekPGK(20,['A','B','C'])" id="btn20">Cek Jawaban</button>
+      <button class="btn-show-answer" onclick="tampilkanJawaban(20,'A, B, dan C','Kesehatan tulang dijaga dengan: kalsium (A), vitamin D dari sinar matahari pagi (B), dan olahraga (C). Mengangkat beban tanpa teknik benar justru merusak tulang.')">Lihat Jawaban</button>
+    </div>
+    <div class="feedback" id="fb20"></div>
+  </div>
+
+  <!-- SOAL 21 -->
+  <div class="q-card" id="q21">
+    <div class="q-header">
+      <div class="q-num">21</div>
+      <div>
+        <div class="q-type-badge badge-pgk">PG Kompleks</div>
+        <span class="kelas-badge k6">Kelas 6</span>
+        <div class="q-text">Pernyataan yang benar tentang planet Saturnus adalah... (Pilih semua yang benar)</div>
+      </div>
+    </div>
+    <div class="illustration">
+      <svg width="200" height="100" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+        <rect width="200" height="100" rx="8" fill="#dbeafe"/>
+        <!-- Saturn -->
+        <ellipse cx="100" cy="55" rx="32" ry="25" fill="#fde68a" stroke="#d97706" stroke-width="2"/>
+        <!-- Rings -->
+        <ellipse cx="100" cy="55" rx="55" ry="14" fill="none" stroke="#f59e0b" stroke-width="5" opacity="0.6"/>
+        <ellipse cx="100" cy="55" rx="55" ry="14" fill="none" stroke="#fcd34d" stroke-width="3" opacity="0.8"/>
+        <text x="100" y="24" text-anchor="middle" font-size="12" font-weight="800" fill="#1d4ed8">SATURNUS</text>
+        <text x="100" y="90" text-anchor="middle" font-size="10" fill="#64748b">Planet ke-6 dari Matahari</text>
+      </svg>
+      <p>Ilustrasi planet Saturnus dengan cincinnya</p>
+    </div>
+    <div class="options" id="opts21" style="gap:8px;">
+      <div class="pgk-opt" onclick="togglePGK(21,'A',this)" id="pgk21A"><div class="pgk-check">✓</div><div class="opt-text">Saturnus adalah planet ke-6 dari Matahari</div></div>
+      <div class="pgk-opt" onclick="togglePGK(21,'B',this)" id="pgk21B"><div class="pgk-check">✓</div><div class="opt-text">Saturnus memiliki cincin yang terbuat dari es dan debu</div></div>
+      <div class="pgk-opt" onclick="togglePGK(21,'C',this)" id="pgk21C"><div class="pgk-check">✓</div><div class="opt-text">Saturnus adalah planet terkecil dalam tata surya</div></div>
+      <div class="pgk-opt" onclick="togglePGK(21,'D',this)" id="pgk21D"><div class="pgk-check">✓</div><div class="opt-text">Saturnus tergolong planet luar (setelah sabuk asteroid)</div></div>
+    </div>
+    <div class="q-actions">
+      <button class="btn-check" onclick="cekPGK(21,['A','B','D'])" id="btn21">Cek Jawaban</button>
+      <button class="btn-show-answer" onclick="tampilkanJawaban(21,'A, B, dan D','Saturnus: planet ke-6 (A), punya cincin dari es dan debu (B), planet luar/jovian (D). Saturnus bukan terkecil – ia planet terbesar ke-2 setelah Yupiter.')">Lihat Jawaban</button>
+    </div>
+    <div class="feedback" id="fb21"></div>
+  </div>
+
+  <!-- SOAL 22 -->
+  <div class="q-card" id="q22">
+    <div class="q-header">
+      <div class="q-num">22</div>
+      <div>
+        <div class="q-type-badge badge-pgk">PG Kompleks</div>
+        <span class="kelas-badge k6">Kelas 6</span>
+        <div class="q-text">Energi terbarukan yang dapat dimanfaatkan langsung dari kegiatan sehari-hari di Indonesia adalah... (Pilih semua yang benar)</div>
+      </div>
+    </div>
+    <div class="options" id="opts22" style="gap:8px;">
+      <div class="pgk-opt" onclick="togglePGK(22,'A',this)" id="pgk22A"><div class="pgk-check">✓</div><div class="opt-text">Energi matahari melalui panel surya</div></div>
+      <div class="pgk-opt" onclick="togglePGK(22,'B',this)" id="pgk22B"><div class="pgk-check">✓</div><div class="opt-text">Energi batu bara dari tambang</div></div>
+      <div class="pgk-opt" onclick="togglePGK(22,'C',this)" id="pgk22C"><div class="pgk-check">✓</div><div class="opt-text">Energi angin melalui kincir angin</div></div>
+      <div class="pgk-opt" onclick="togglePGK(22,'D',this)" id="pgk22D"><div class="pgk-check">✓</div><div class="opt-text">Energi air melalui PLTA (Pembangkit Listrik Tenaga Air)</div></div>
+    </div>
+    <div class="q-actions">
+      <button class="btn-check" onclick="cekPGK(22,['A','C','D'])" id="btn22">Cek Jawaban</button>
+      <button class="btn-show-answer" onclick="tampilkanJawaban(22,'A, C, dan D','Energi terbarukan: matahari (A), angin (C), dan air (D). Batu bara (B) adalah energi tak terbarukan/fosil yang akan habis.')">Lihat Jawaban</button>
+    </div>
+    <div class="feedback" id="fb22"></div>
+  </div>
+
+  <!-- SOAL 23 -->
+  <div class="q-card" id="q23">
+    <div class="q-header">
+      <div class="q-num">23</div>
+      <div>
+        <div class="q-type-badge badge-pgk">PG Kompleks</div>
+        <span class="kelas-badge k6">Kelas 6</span>
+        <div class="q-text">Pembagian zona waktu di Indonesia (WIB, WITA, WIT) terjadi karena... (Pilih semua yang benar)</div>
+      </div>
+    </div>
+    <div class="options" id="opts23" style="gap:8px;">
+      <div class="pgk-opt" onclick="togglePGK(23,'A',this)" id="pgk23A"><div class="pgk-check">✓</div><div class="opt-text">Bumi melakukan rotasi (berputar pada sumbunya)</div></div>
+      <div class="pgk-opt" onclick="togglePGK(23,'B',this)" id="pgk23B"><div class="pgk-check">✓</div><div class="opt-text">Indonesia memiliki wilayah yang sangat luas membentang dari barat ke timur</div></div>
+      <div class="pgk-opt" onclick="togglePGK(23,'C',this)" id="pgk23C"><div class="pgk-check">✓</div><div class="opt-text">Bumi berbentuk bulat (bola)</div></div>
+      <div class="pgk-opt" onclick="togglePGK(23,'D',this)" id="pgk23D"><div class="pgk-check">✓</div><div class="opt-text">Indonesia melakukan revolusi mengelilingi Matahari</div></div>
+    </div>
+    <div class="q-actions">
+      <button class="btn-check" onclick="cekPGK(23,['A','B','C'])" id="btn23">Cek Jawaban</button>
+      <button class="btn-show-answer" onclick="tampilkanJawaban(23,'A, B, dan C','Zona waktu terjadi karena: rotasi bumi (A), wilayah Indonesia yang lebar dari barat ke timur (B), dan bentuk bumi yang bulat (C). Revolusi bumi menyebabkan pergantian musim, bukan zona waktu.')">Lihat Jawaban</button>
+    </div>
+    <div class="feedback" id="fb23"></div>
+  </div>
+
+  <!-- SOAL 24 -->
+  <div class="q-card" id="q24">
+    <div class="q-header">
+      <div class="q-num">24</div>
+      <div>
+        <div class="q-type-badge badge-pgk">PG Kompleks</div>
+        <span class="kelas-badge k6">Kelas 6</span>
+        <div class="q-text">Tujuan kedatangan bangsa Eropa ke Indonesia pada masa penjajahan adalah... (Pilih semua yang benar)</div>
+      </div>
+    </div>
+    <div class="options" id="opts24" style="gap:8px;">
+      <div class="pgk-opt" onclick="togglePGK(24,'A',this)" id="pgk24A"><div class="pgk-check">✓</div><div class="opt-text">Mencari rempah-rempah yang sangat bernilai tinggi di Eropa</div></div>
+      <div class="pgk-opt" onclick="togglePGK(24,'B',this)" id="pgk24B"><div class="pgk-check">✓</div><div class="opt-text">Menyebarkan agama (misi) dan mengembangkan ilmu pengetahuan</div></div>
+      <div class="pgk-opt" onclick="togglePGK(24,'C',this)" id="pgk24C"><div class="pgk-check">✓</div><div class="opt-text">Berdagang dan mencari keuntungan ekonomi</div></div>
+      <div class="pgk-opt" onclick="togglePGK(24,'D',this)" id="pgk24D"><div class="pgk-check">✓</div><div class="opt-text">Membantu Indonesia menjadi negara merdeka</div></div>
+    </div>
+    <div class="q-actions">
+      <button class="btn-check" onclick="cekPGK(24,['A','B','C'])" id="btn24">Cek Jawaban</button>
+      <button class="btn-show-answer" onclick="tampilkanJawaban(24,'A, B, dan C','Bangsa Eropa datang dengan semboyan Gold (kekayaan/rempah), Glory (kejayaan), dan Gospel (penyebaran agama). Mereka tidak bertujuan membantu kemerdekaan Indonesia.')">Lihat Jawaban</button>
+    </div>
+    <div class="feedback" id="fb24"></div>
+  </div>
+
+  <!-- SOAL 25 -->
+  <div class="q-card" id="q25">
+    <div class="q-header">
+      <div class="q-num">25</div>
+      <div>
+        <div class="q-type-badge badge-pgk">PG Kompleks</div>
+        <span class="kelas-badge k5">Kelas 5</span>
+        <div class="q-text">Berikut yang merupakan contoh kegiatan melestarikan warisan budaya Indonesia adalah... (Pilih semua yang benar)</div>
+      </div>
+    </div>
+    <div class="options" id="opts25" style="gap:8px;">
+      <div class="pgk-opt" onclick="togglePGK(25,'A',this)" id="pgk25A"><div class="pgk-check">✓</div><div class="opt-text">Belajar menari tari tradisional daerah</div></div>
+      <div class="pgk-opt" onclick="togglePGK(25,'B',this)" id="pgk25B"><div class="pgk-check">✓</div><div class="opt-text">Mengunjungi dan merawat situs bersejarah</div></div>
+      <div class="pgk-opt" onclick="togglePGK(25,'C',this)" id="pgk25C"><div class="pgk-check">✓</div><div class="opt-text">Mempelajari dan mengajarkan permainan tradisional</div></div>
+      <div class="pgk-opt" onclick="togglePGK(25,'D',this)" id="pgk25D"><div class="pgk-check">✓</div><div class="opt-text">Menghancurkan bangunan tua bersejarah untuk dijadikan lahan parkir</div></div>
+    </div>
+    <div class="q-actions">
+      <button class="btn-check" onclick="cekPGK(25,['A','B','C'])" id="btn25">Cek Jawaban</button>
+      <button class="btn-show-answer" onclick="tampilkanJawaban(25,'A, B, dan C','Melestarikan budaya: belajar tari tradisional (A), menjaga situs sejarah (B), mempelajari permainan tradisional (C). Menghancurkan bangunan bersejarah (D) justru merusak warisan budaya.')">Lihat Jawaban</button>
+    </div>
+    <div class="feedback" id="fb25"></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ====== BENAR SALAH ====== -->
+  <div class="section-label">
+    <div class="icon" style="background:var(--accent-light)">✅</div>
+    <div>
+      <h3>C. Benar / Salah (B-S)</h3>
+      <p>Tentukan apakah pernyataan berikut BENAR atau SALAH · Soal 26–33</p>
+    </div>
+  </div>
+
+  <!-- Soal 26-33 B/S -->
+  <div id="bsSoalContainer"></div>
+
+  <div class="divider"></div>
+
+  <!-- ====== URAIAN ====== -->
+  <div class="section-label">
+    <div class="icon" style="background:var(--green-light)">✍️</div>
+    <div>
+      <h3>D. Uraian</h3>
+      <p>Jawab pertanyaan berikut dengan lengkap · Soal 34–40</p>
+    </div>
+  </div>
+
+  <div id="uraianContainer"></div>
+
+  <!-- SUBMIT BUTTON -->
+  <div style="text-align:center;margin:40px 0 20px;">
+    <button class="btn-primary" style="font-size:16px;padding:16px 40px;" onclick="hitungNilai()">🎯 Hitung Nilai Akhir</button>
+  </div>
+
+</div>
+
+<!-- RESULT MODAL -->
+<div class="result-overlay" id="resultOverlay">
+  <div class="result-modal">
+    <div class="result-emoji" id="resultEmoji">🎉</div>
+    <h2>Hasil Latihan!</h2>
+    <p id="resultMsg">Kerja bagus! Terus berlatih untuk hasil yang lebih baik.</p>
+    <div class="result-score" id="resultScore">0</div>
+    <div class="result-detail" id="resultDetail"></div>
+    <div class="result-btns">
+      <button class="btn-primary" onclick="tutupModal()">Lihat Review</button>
+      <button class="btn-reset" onclick="resetSemua()">Ulangi Semua</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ======================== DATA & STATE ========================
+const jawabanUser = {};
+const pgkSelected = {};
+const uraianAnswered = new Set();
+
+// Track answered questions for progress
+let answeredCount = 0;
+
+// B/S questions data
+const bsData = [
+  { id: 26, kelas: 5, soal: "Letak astronomis Indonesia pada 6°LU–11°LS dan 95°BT–141°BT menyebabkan Indonesia beriklim tropis dengan sinar matahari sepanjang tahun.", jawaban: true },
+  { id: 27, kelas: 5, soal: "Gendang telinga (membran timpani) berfungsi mengubah getaran suara menjadi sinyal listrik yang langsung dikirim ke otak.", jawaban: false, penjelasan: "SALAH. Gendang telinga berfungsi menangkap dan menggetarkan tulang pendengaran. Yang mengubah getaran menjadi sinyal saraf adalah koklea (rumah siput)." },
+  { id: 28, kelas: 5, soal: "Ekosistem sawah hanya terdiri dari komponen biotik (makhluk hidup) saja, tanpa komponen abiotik.", jawaban: false, penjelasan: "SALAH. Ekosistem terdiri dari komponen biotik (padi, tikus, ular, elang, dll.) DAN abiotik (air, tanah, udara, cahaya matahari)." },
+  { id: 29, kelas: 5, soal: "Pada musim hujan, risiko banjir dan tanah longsor meningkat terutama di daerah yang gundul dari pepohonan.", jawaban: true },
+  { id: 30, kelas: 6, soal: "Rotasi bumi adalah gerakan bumi mengelilingi matahari yang menyebabkan terjadinya pergantian musim.", jawaban: false, penjelasan: "SALAH. Rotasi adalah perputaran bumi pada sumbunya sendiri → siang/malam & zona waktu. Yang menyebabkan pergantian musim adalah REVOLUSI bumi (mengelilingi matahari)." },
+  { id: 31, kelas: 6, soal: "Sendi peluru memungkinkan gerakan ke segala arah dan dapat ditemukan pada sendi bahu dan sendi panggul.", jawaban: true },
+  { id: 32, kelas: 6, soal: "Laksamana Maeda adalah perwira Jepang yang rumahnya digunakan untuk menyusun naskah proklamasi kemerdekaan Indonesia.", jawaban: true },
+  { id: 33, kelas: 6, soal: "Energi angin dan energi air termasuk energi terbarukan karena sumbernya tidak akan pernah habis dan ramah lingkungan.", jawaban: true },
+];
+
+// Uraian questions data
+const uraianData = [
+  { id: 34, kelas: 5, soal: "Jelaskan perbedaan antara musim kemarau dan musim hujan di Indonesia! Sebutkan masing-masing 2 dampaknya bagi kehidupan manusia!", kunci: "Musim kemarau: udara panas dan kering, curah hujan rendah. Dampak: kekeringan/kekurangan air bersih, kebakaran hutan/lahan. Musim hujan: curah hujan tinggi, udara lembap. Dampak: banjir, tanah longsor." },
+  { id: 35, kelas: 5, soal: "Gambarkan dan jelaskan urutan organ pencernaan manusia dari mulut hingga anus beserta fungsi utamanya!", kunci: "Mulut (mengunyah, enzim amilase) → Kerongkongan/Esofagus (mendorong makanan) → Lambung (mencerna dengan asam & enzim) → Usus Halus (menyerap nutrisi) → Usus Besar (menyerap air, membentuk feses) → Anus (mengeluarkan feses)." },
+  { id: 36, kelas: 6, soal: "Sebutkan minimal 4 nama pahlawan nasional Indonesia beserta peran mereka dalam perjuangan kemerdekaan!", kunci: "Contoh: Ir. Soekarno (Presiden pertama, proklamator), Mohammad Hatta (Wakil Presiden, proklamator), Cut Nyak Dien (pejuang Aceh melawan Belanda), Pangeran Diponegoro (memimpin Perang Diponegoro 1825-1830), R.A. Kartini (pelopor emansipasi wanita)." },
+  { id: 37, kelas: 6, soal: "Jelaskan mengapa kita perlu menghemat energi listrik! Berikan 3 cara nyata yang bisa dilakukan di rumah!", kunci: "Alasan: sumber energi listrik (batu bara, minyak bumi) bersifat terbatas dan tidak terbarukan; hemat listrik mengurangi polusi dan tagihan. Cara: 1) Matikan lampu saat keluar ruangan; 2) Cabut steker alat elektronik saat tidak dipakai; 3) Gunakan lampu LED hemat energi; 4) Gunakan AC/kipas angin secukupnya." },
+  { id: 38, kelas: 6, soal: "Sebutkan 4 komponen peta dan jelaskan fungsi masing-masing komponen tersebut!", kunci: "1) Judul peta: menunjukkan wilayah/isi peta; 2) Skala: perbandingan jarak di peta dengan jarak sebenarnya; 3) Legenda/keterangan: menjelaskan simbol-simbol yang digunakan; 4) Arah mata angin: menunjukkan orientasi arah (utara, selatan, timur, barat); 5) Koordinat (garis bujur & lintang): menentukan posisi suatu tempat." },
+  { id: 39, kelas: 6, soal: "Jelaskan apa yang dimaksud dengan akulturasi budaya dan berikan 2 contoh akulturasi budaya yang ada di Indonesia!", kunci: "Akulturasi adalah proses perpaduan/percampuran dua budaya atau lebih yang menghasilkan budaya baru tanpa menghilangkan unsur asli. Contoh: 1) Masjid Menara Kudus (perpaduan arsitektur Hindu-Jawa dan Islam); 2) Wayang kulit yang menceritakan kisah Mahabarata/Ramayana dari India namun disajikan dalam budaya Jawa; 3) Batik dengan motif yang dipengaruhi budaya Tiongkok (motif naga, phoenix)." },
+  { id: 40, kelas: 6, soal: "Bagaimana cara kita sebagai pelajar menghargai jasa para pahlawan dalam kehidupan sehari-hari? Jelaskan minimal 3 cara!", kunci: "1) Belajar dengan sungguh-sungguh dan berprestasi untuk memajukan bangsa; 2) Mengunjungi museum/tugu pahlawan dan mempelajari sejarah perjuangan; 3) Menjaga persatuan dan kesatuan bangsa, tidak membeda-bedakan suku/agama; 4) Mengikuti upacara bendera dengan khidmat; 5) Meneladani nilai-nilai kejuangan seperti keberanian, pengorbanan, dan semangat pantang menyerah." },
+];
+
+// ======================== RENDER B/S ========================
+function renderBS() {
+  const container = document.getElementById('bsSoalContainer');
+  bsData.forEach(q => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = 'q' + q.id;
+    card.innerHTML = `
+      <div class="q-header">
+        <div class="q-num">${q.id}</div>
+        <div>
+          <div class="q-type-badge badge-bs">Benar / Salah</div>
+          <span class="kelas-badge k${q.kelas}">Kelas ${q.kelas}</span>
+          <div class="q-text">${q.soal}</div>
+        </div>
+      </div>
+      <div class="bs-options">
+        <button class="bs-btn benar" onclick="pilihBS(${q.id}, true, this)" id="bs${q.id}T">✅ BENAR</button>
+        <button class="bs-btn salah" onclick="pilihBS(${q.id}, false, this)" id="bs${q.id}F">❌ SALAH</button>
+      </div>
+      <div class="q-actions" style="margin-top:10px;">
+        <button class="btn-check" onclick="cekBS(${q.id}, ${q.jawaban}, '${q.penjelasan || ''}')" id="btn${q.id}">Cek Jawaban</button>
+      </div>
+      <div class="feedback" id="fb${q.id}"></div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+// ======================== RENDER URAIAN ========================
+function renderUraian() {
+  const container = document.getElementById('uraianContainer');
+  uraianData.forEach(q => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    card.id = 'q' + q.id;
+    card.innerHTML = `
+      <div class="q-header">
+        <div class="q-num">${q.id}</div>
+        <div>
+          <div class="q-type-badge badge-uraian">Uraian</div>
+          <span class="kelas-badge k${q.kelas}">Kelas ${q.kelas}</span>
+          <div class="q-text">${q.soal}</div>
+        </div>
+      </div>
+      <textarea class="uraian-textarea" id="uraian${q.id}" placeholder="Tulis jawabanmu di sini..." oninput="catatUraian(${q.id})"></textarea>
+      <div class="q-actions">
+        <button class="btn-show-answer" onclick="tampilkanKunciUraian(${q.id})" style="background:var(--green-light);color:var(--green);border-color:var(--green);">📋 Lihat Kunci Jawaban</button>
+      </div>
+      <div class="feedback" id="fb${q.id}"></div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+// ======================== INTERACTION HANDLERS ========================
+function pilihJawaban(nomor, pilihan, el) {
+  const opts = document.querySelectorAll(`#opts${nomor} .opt`);
+  opts.forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  const prev = jawabanUser[nomor];
+  jawabanUser[nomor] = pilihan;
+  if (!prev) updateProgress(1);
+}
+
+function togglePGK(nomor, pilihan, el) {
+  if (!pgkSelected[nomor]) pgkSelected[nomor] = new Set();
+  const prev = pgkSelected[nomor].size;
+  if (el.classList.contains('checked')) {
+    el.classList.remove('checked');
+    pgkSelected[nomor].delete(pilihan);
+  } else {
+    el.classList.add('checked');
+    pgkSelected[nomor].add(pilihan);
+  }
+  if (prev === 0 && pgkSelected[nomor].size > 0) updateProgress(1);
+}
+
+function pilihBS(nomor, val, el) {
+  const tBtn = document.getElementById('bs' + nomor + 'T');
+  const fBtn = document.getElementById('bs' + nomor + 'F');
+  tBtn.classList.remove('selected-benar'); fBtn.classList.remove('selected-salah');
+  if (val) el.classList.add('selected-benar');
+  else el.classList.add('selected-salah');
+  const prev = jawabanUser['bs' + nomor];
+  jawabanUser['bs' + nomor] = val;
+  if (prev === undefined) updateProgress(1);
+}
+
+function catatUraian(id) {
+  if (!uraianAnswered.has(id)) {
+    uraianAnswered.add(id);
+    updateProgress(1);
+  }
+}
+
+function updateProgress(delta) {
+  answeredCount = Math.min(40, answeredCount + delta);
+  document.getElementById('progressText').textContent = answeredCount + ' / 40 soal';
+  document.getElementById('progressBar').style.width = (answeredCount / 40 * 100) + '%';
+}
+
+// ======================== CEK JAWABAN ========================
+function cekJawaban(nomor, benar) {
+  const jawaban = jawabanUser[nomor];
+  if (!jawaban) { alert('Pilih dulu jawaban kamu!'); return; }
+  const opts = document.querySelectorAll('#opts' + nomor + ' .opt');
+  opts.forEach(o => {
+    const lbl = o.querySelector('.opt-label').textContent.trim();
+    if (lbl === benar) o.classList.add('correct-ans');
+    else if (lbl === jawaban && jawaban !== benar) o.classList.add('wrong-ans');
+  });
+  const fb = document.getElementById('fb' + nomor);
+  if (jawaban === benar) {
+    fb.className = 'feedback correct';
+    fb.innerHTML = '✅ <strong>Benar!</strong> Jawaban kamu tepat!';
+  } else {
+    fb.className = 'feedback wrong';
+    fb.innerHTML = '❌ <strong>Salah.</strong> Jawaban yang benar adalah <strong>' + benar + '</strong>.';
+  }
+  document.getElementById('btn' + nomor).disabled = true;
+  const card = document.getElementById('q' + nomor);
+  card.classList.remove('answered-correct', 'answered-wrong');
+  card.classList.add(jawaban === benar ? 'answered-correct' : 'answered-wrong');
+}
+
+function cekPGK(nomor, benarArr) {
+  const selected = pgkSelected[nomor] ? [...pgkSelected[nomor]] : [];
+  if (selected.length === 0) { alert('Pilih dulu minimal satu jawaban!'); return; }
+  const benarSet = new Set(benarArr);
+  const isCorrect = selected.length === benarArr.length && selected.every(s => benarSet.has(s));
+  benarArr.forEach(k => {
+    const el = document.getElementById('pgk' + nomor + k);
+    if (el) el.classList.add('correct-ans');
+  });
+  selected.forEach(k => {
+    if (!benarSet.has(k)) {
+      const el = document.getElementById('pgk' + nomor + k);
+      if (el) el.classList.add('wrong-ans');
+    }
+  });
+  const fb = document.getElementById('fb' + nomor);
+  if (isCorrect) {
+    fb.className = 'feedback correct';
+    fb.innerHTML = '✅ <strong>Benar!</strong> Semua jawaban kamu tepat!';
+  } else {
+    fb.className = 'feedback wrong';
+    fb.innerHTML = '❌ <strong>Kurang tepat.</strong> Jawaban yang benar: <strong>' + benarArr.join(', ') + '</strong>';
+  }
+  document.getElementById('btn' + nomor).disabled = true;
+  const card = document.getElementById('q' + nomor);
+  card.classList.add(isCorrect ? 'answered-correct' : 'answered-wrong');
+}
+
+function cekBS(nomor, benar, penjelasan) {
+  const jawaban = jawabanUser['bs' + nomor];
+  if (jawaban === undefined) { alert('Pilih dulu BENAR atau SALAH!'); return; }
+  const tBtn = document.getElementById('bs' + nomor + 'T');
+  const fBtn = document.getElementById('bs' + nomor + 'F');
+  if (benar) tBtn.classList.add('correct-ans');
+  else fBtn.classList.add('correct-ans');
+  if (jawaban !== benar) {
+    if (!benar) tBtn.classList.add('wrong-ans');
+    else fBtn.classList.add('wrong-ans');
+  }
+  const fb = document.getElementById('fb' + nomor);
+  if (jawaban === benar) {
+    fb.className = 'feedback correct';
+    fb.innerHTML = '✅ <strong>Benar!</strong> ' + (penjelasan || 'Pernyataan tersebut memang ' + (benar ? 'BENAR.' : 'SALAH.'));
+  } else {
+    fb.className = 'feedback wrong';
+    fb.innerHTML = '❌ <strong>Salah.</strong> Jawaban yang benar: <strong>' + (benar ? 'BENAR' : 'SALAH') + '.</strong>' + (penjelasan ? '<br>' + penjelasan : '');
+  }
+  document.getElementById('btn' + nomor).disabled = true;
+  const card = document.getElementById('q' + nomor);
+  card.classList.add(jawaban === benar ? 'answered-correct' : 'answered-wrong');
+}
+
+function tampilkanJawaban(nomor, jawaban, penjelasan) {
+  const fb = document.getElementById('fb' + nomor);
+  fb.className = 'feedback info';
+  fb.innerHTML = '📋 <strong>Jawaban:</strong> ' + jawaban + (penjelasan ? '<br><em>' + penjelasan + '</em>' : '');
+}
+
+function tampilkanKunciUraian(id) {
+  const kunci = uraianData.find(q => q.id === id)?.kunci || '';
+  const fb = document.getElementById('fb' + id);
+  fb.className = 'feedback info';
+  fb.innerHTML = '📋 <strong>Kunci Jawaban:</strong><br>' + kunci;
+}
+
+// ======================== HITUNG NILAI ========================
+function hitungNilai() {
+  let benar = 0;
+  let total = 0;
+
+  // PG 1-15: 2 poin each = 30
+  const pgBenar = { 1:'C',2:'B',3:'B',4:'B',5:'C',6:'B',7:'C',8:'B',9:'C',10:'B',11:'B',12:'B',13:'B',14:'C',15:'C' };
+  for (let i = 1; i <= 15; i++) {
+    total += 2;
+    if (jawabanUser[i] === pgBenar[i]) benar += 2;
+  }
+
+  // PGK 16-25: 2 poin each = 20
+  const pgkBenar = {
+    16:['A','C'], 17:['B','C'], 18:['A','C','D'], 19:['A','B','C','D'],
+    20:['A','B','C'], 21:['A','B','D'], 22:['A','C','D'], 23:['A','B','C'],
+    24:['A','B','C'], 25:['A','B','C']
+  };
+  for (let i = 16; i <= 25; i++) {
+    total += 2;
+    const sel = pgkSelected[i] ? [...pgkSelected[i]].sort() : [];
+    const ans = pgkBenar[i].sort();
+    if (sel.length === ans.length && sel.every((v,k) => v === ans[k])) benar += 2;
+  }
+
+  // B/S 26-33: 1.5 poin each = 12
+  bsData.forEach(q => {
+    total += 1.5;
+    if (jawabanUser['bs' + q.id] === q.jawaban) benar += 1.5;
+  });
+
+  // Uraian 34-40: masing-masing 2 poin = 14, tapi dihitung dari yg dijawab
+  uraianData.forEach(q => {
+    const val = document.getElementById('uraian' + q.id)?.value?.trim();
+    total += 2;
+    if (val && val.length > 20) benar += 2; // auto-credit if answered
+  });
+
+  const skor = Math.round((benar / total) * 100);
+  document.getElementById('scoreDisplay').textContent = skor;
+
+  const benarCount = Object.keys(jawabanUser).filter(k => {
+    if (k.startsWith('bs')) {
+      const id = parseInt(k.replace('bs',''));
+      const q = bsData.find(q=>q.id===id);
+      return q && jawabanUser[k] === q.jawaban;
+    }
+    const n = parseInt(k);
+    if (n >= 1 && n <= 15) return jawabanUser[k] === pgBenar[k];
+    return false;
+  }).length;
+
+  let emoji = '😊', msg = 'Terus berlatih ya!';
+  if (skor >= 90) { emoji = '🏆'; msg = 'Luar biasa! Kamu sangat siap!'; }
+  else if (skor >= 75) { emoji = '🌟'; msg = 'Bagus sekali! Tinggal sedikit lagi sempurna!'; }
+  else if (skor >= 60) { emoji = '👍'; msg = 'Cukup baik! Pelajari lagi bagian yang salah.'; }
+  else { emoji = '💪'; msg = 'Jangan menyerah! Pelajari kembali materinya.'; }
+
+  document.getElementById('resultEmoji').textContent = emoji;
+  document.getElementById('resultScore').textContent = skor;
+  document.getElementById('resultMsg').textContent = msg;
+  document.getElementById('resultDetail').textContent = 'Soal dijawab: ' + (Object.keys(jawabanUser).length + uraianAnswered.size) + ' dari 40';
+  document.getElementById('resultOverlay').classList.add('show');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function tutupModal() {
+  document.getElementById('resultOverlay').classList.remove('show');
+}
+
+function resetSemua() {
+  location.reload();
+}
+
+// ======================== INIT ========================
+renderBS();
+renderUraian();
+</script>
+</body>
+</html>
